@@ -13,43 +13,76 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- 自定义标题栏 -->
-        <Grid Grid.Row="0" Height="48" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" x:Name="AppTitleBar">
-            <TextBlock x:Name="AppTitleTextBlock" VerticalAlignment="Center" Margin="24,0,0,0"
-                       FontSize="13" FontWeight="SemiBold" Opacity="0.9" />
+        <Grid Grid.Row="0" x:Name="AppTitleBar" Height="52">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="24,0,0,0" VerticalAlignment="Center">
+                <Border Width="30" Height="30" CornerRadius="9"
+                        Background="{ThemeResource AccentFillColorDefaultBrush}">
+                    <FontIcon Glyph="&#xE713;" FontSize="15" Foreground="White"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="wotool" FontSize="15" FontWeight="SemiBold" />
+                    <TextBlock x:Name="AppTitleTextBlock" FontSize="12"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </StackPanel>
+            <TextBlock Grid.Column="1" x:Name="WindowContextTextBlock" Margin="0,0,24,0" FontSize="12"
+                       Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                       VerticalAlignment="Center" />
         </Grid>
 
-        <NavigationView Grid.Row="1" x:Name="RootNavigation"
+        <Border Grid.Row="1" Margin="16,0,16,16" CornerRadius="18"
+                Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <NavigationView x:Name="RootNavigation"
                         IsBackButtonVisible="Collapsed"
                         IsSettingsVisible="False"
                         PaneDisplayMode="Left"
-                        OpenPaneLength="224"
+                        OpenPaneLength="244"
+                        CompactPaneLength="64"
                         IsPaneToggleButtonVisible="False"
+                        AlwaysShowHeader="False"
+                        Background="Transparent"
+                        PaneBackground="Transparent"
+                        SelectionFollowsFocus="Disabled"
                         SelectionChanged="RootNavigation_SelectionChanged">
+            <NavigationView.PaneHeader>
+                <StackPanel Margin="18,20,18,14" Spacing="4">
+                    <TextBlock x:Name="WorkspaceLabelTextBlock" FontSize="11" FontWeight="SemiBold"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    <TextBlock x:Name="PreferencesTextBlock" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock x:Name="PreferencesDescriptionTextBlock" FontSize="12"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </NavigationView.PaneHeader>
             <NavigationView.MenuItems>
-                <NavigationViewItem x:Name="CommonNavItem" Tag="common" Icon="Home">
+                <NavigationViewItem x:Name="CommonNavItem" Style="{StaticResource SettingsNavigationItemStyle}" Tag="common" Icon="Home">
                     <NavigationViewItem.Content>
                         <TextBlock x:Name="CommonNavText" />
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
-                <NavigationViewItem x:Name="OcrNavItem" Tag="ocr" Icon="Page2">
+                <NavigationViewItem x:Name="OcrNavItem" Style="{StaticResource SettingsNavigationItemStyle}" Tag="ocr" Icon="Page2">
                     <NavigationViewItem.Content>
                         <TextBlock x:Name="OcrNavText" />
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
-                <NavigationViewItem x:Name="TranslateNavItem" Tag="translate" Icon="Keyboard">
+                <NavigationViewItem x:Name="TranslateNavItem" Style="{StaticResource SettingsNavigationItemStyle}" Tag="translate" Icon="Keyboard">
                     <NavigationViewItem.Content>
                         <TextBlock x:Name="TranslateNavText" />
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
-                <NavigationViewItem x:Name="HotkeyNavItem" Tag="hotkey" Icon="Setting">
+                <NavigationViewItem x:Name="HotkeyNavItem" Style="{StaticResource SettingsNavigationItemStyle}" Tag="hotkey" Icon="Setting">
                     <NavigationViewItem.Content>
                         <TextBlock x:Name="HotkeyNavText" />
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>
-                <NavigationViewItem x:Name="AboutNavItem" Tag="about" Icon="Help">
+                <NavigationViewItem x:Name="AboutNavItem" Style="{StaticResource SettingsNavigationItemStyle}" Tag="about" Icon="Help">
                     <NavigationViewItem.Content>
                         <TextBlock x:Name="AboutNavText" />
                     </NavigationViewItem.Content>
@@ -57,6 +90,7 @@
             </NavigationView.FooterMenuItems>
 
             <Frame x:Name="RootFrame" />
-        </NavigationView>
+            </NavigationView>
+        </Border>
     </Grid>
 </Window>

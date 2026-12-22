@@ -8,39 +8,52 @@
     Loaded="Page_Loaded">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="18" Margin="28,24,28,32">
-            <StackPanel Spacing="5">
-                <TextBlock Text="关于" FontSize="26" FontWeight="SemiBold" />
-                <TextBlock Text="应用信息、开源许可与反馈方式" Opacity="0.68" />
+        <StackPanel Spacing="22" Margin="36,30,36,40">
+            <StackPanel Spacing="7">
+                <TextBlock Text="关于" Style="{StaticResource SettingsPageTitleStyle}" />
+                <TextBlock Text="应用信息、开源许可与反馈方式" Style="{StaticResource SettingsPageDescriptionStyle}" />
             </StackPanel>
-            <Border Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
-            <StackPanel Spacing="8">
+            <Border Style="{StaticResource SettingsCardStyle}">
+            <StackPanel Spacing="0">
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,0,0,18">
+                <Border Width="42" Height="42" CornerRadius="12"
+                        Background="{ThemeResource AccentFillColorDefaultBrush}">
+                    <FontIcon Glyph="&#xE713;" FontSize="18" Foreground="White"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="wotool" FontSize="18" FontWeight="SemiBold" />
+                    <TextBlock Text="Windows OCR &amp; Translate" FontSize="12"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Spacing="2">
             <StackPanel Orientation="Horizontal" Spacing="12">
-                <TextBlock x:Name="VersionHeader" VerticalAlignment="Center" Width="160" />
+                <TextBlock x:Name="VersionHeader" Style="{StaticResource SettingsFieldLabelStyle}" Width="160" />
                 <HyperlinkButton Content="2.0.0.0"
                                  NavigateUri="https://github.com/NPCDW/wotool/releases" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="12">
-                <TextBlock x:Name="LicenseHeader" VerticalAlignment="Center" Width="160" />
+                <TextBlock x:Name="LicenseHeader" Style="{StaticResource SettingsFieldLabelStyle}" Width="160" />
                 <HyperlinkButton Content="MIT License" NavigateUri="https://en.wikipedia.org/wiki/MIT_License" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="12">
-                <TextBlock x:Name="CopyrightHeader" VerticalAlignment="Center" Width="160" />
+                <TextBlock x:Name="CopyrightHeader" Style="{StaticResource SettingsFieldLabelStyle}" Width="160" />
                 <HyperlinkButton Content="© NPCDW 2023" NavigateUri="https://github.com/NPCDW" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="12">
-                <TextBlock x:Name="SourceCodeHeader" VerticalAlignment="Center" Width="160" />
+                <TextBlock x:Name="SourceCodeHeader" Style="{StaticResource SettingsFieldLabelStyle}" Width="160" />
                 <HyperlinkButton Content="https://github.com/NPCDW/wotool"
                                  NavigateUri="https://github.com/NPCDW/wotool" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="12">
-                <TextBlock x:Name="FeedbackHeader" VerticalAlignment="Center" Width="160" />
+                <TextBlock x:Name="FeedbackHeader" Style="{StaticResource SettingsFieldLabelStyle}" Width="160" />
                 <Button x:Name="EmailButton" Content="chenyongli0520@gmail.com" Click="EmailButton_Click" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="12">
-                <TextBlock x:Name="LinksHeader" VerticalAlignment="Center" Width="160" />
+                <TextBlock x:Name="LinksHeader" Style="{StaticResource SettingsFieldLabelStyle}" Width="160" />
                 <HyperlinkButton Content="https://www.0520.site" NavigateUri="https://www.0520.site" />
+            </StackPanel>
             </StackPanel>
             </StackPanel>
             </Border>

@@ -64,6 +64,15 @@
   <data name="Setting_Title" xml:space="preserve">
     <value>设置</value>
   </data>
+  <data name="Setting_Workspace" xml:space="preserve">
+    <value>工作区</value>
+  </data>
+  <data name="Setting_Preferences" xml:space="preserve">
+    <value>偏好设置</value>
+  </data>
+  <data name="Setting_PreferencesDescription" xml:space="preserve">
+    <value>配置你的工作方式</value>
+  </data>
   <data name="Setting_Theme" xml:space="preserve">
     <value>主题</value>
   </data>

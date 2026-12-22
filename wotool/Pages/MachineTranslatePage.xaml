@@ -5,15 +5,14 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="mc" Loaded="Page_Loaded">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="18" Margin="28,24,28,32">
-            <StackPanel Spacing="5">
-                <TextBlock x:Name="DefaultTranslateHeader" FontSize="26" FontWeight="SemiBold" />
-                <TextBlock Text="设置默认翻译服务、语言和服务凭据" Opacity="0.68" />
+        <StackPanel Spacing="22" Margin="36,30,36,40">
+            <StackPanel Spacing="7">
+                <TextBlock x:Name="DefaultTranslateHeader" Style="{StaticResource SettingsPageTitleStyle}" />
+                <TextBlock Text="设置默认翻译服务、语言和服务凭据" Style="{StaticResource SettingsPageDescriptionStyle}" />
             </StackPanel>
-            <Border Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Border Style="{StaticResource SettingsCardStyle}">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="默认翻译" FontWeight="SemiBold" />
+                    <TextBlock Text="默认翻译" Style="{StaticResource SettingsSectionTitleStyle}" />
                     <Grid RowSpacing="8">
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                         <Grid ColumnSpacing="8">
@@ -30,10 +29,9 @@
                     </Grid>
                 </StackPanel>
             </Border>
-            <Border Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Border Style="{StaticResource SettingsCardStyle}">
                 <StackPanel Spacing="14">
-                    <TextBlock Text="翻译服务凭据" FontWeight="SemiBold" />
+                    <TextBlock Text="翻译服务凭据" Style="{StaticResource SettingsSectionTitleStyle}" />
                     <StackPanel Spacing="12">
                         <Grid ColumnSpacing="12" RowSpacing="8">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -57,11 +55,10 @@
                     </StackPanel>
                 </StackPanel>
             </Border>
-            <Border Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Border Style="{StaticResource SettingsCardStyle}">
                 <StackPanel Spacing="10">
-                    <TextBlock x:Name="AiProviderHeader" FontWeight="SemiBold" />
-                    <TextBlock Text="一个服务商可配置多个模型，兼容 OpenAI 接口" Opacity="0.68" TextWrapping="Wrap" />
+                    <TextBlock x:Name="AiProviderHeader" Style="{StaticResource SettingsSectionTitleStyle}" />
+                    <TextBlock Text="一个服务商可配置多个模型，兼容 OpenAI 接口" Style="{StaticResource SettingsPageDescriptionStyle}" />
                     <Button x:Name="AddAiProviderButton" Content="添加服务商" Click="AddAiProviderButton_Click" HorizontalAlignment="Left" />
                     <StackPanel x:Name="AiProviderPanel" Spacing="8" />
                     <HyperlinkButton x:Name="AiProviderNote" Content="OpenAI" NavigateUri="https://github.com/for-the-zero/Free-LLM-Collection" HorizontalAlignment="Left" />

@@ -8,50 +8,53 @@
     Loaded="Page_Loaded">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="20" Margin="32,28">
-            <StackPanel Spacing="6">
-                <TextBlock x:Name="PageTitle" FontSize="26" FontWeight="SemiBold" />
-                <TextBlock x:Name="PageDescription" Opacity="0.68" />
+        <StackPanel Spacing="22" Margin="36,30,36,40">
+            <StackPanel Spacing="7">
+                <TextBlock x:Name="PageTitle" Style="{StaticResource SettingsPageTitleStyle}" />
+                <TextBlock x:Name="PageDescription" Style="{StaticResource SettingsPageDescriptionStyle}" />
             </StackPanel>
-            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="20">
-            <StackPanel Spacing="18">
-            <Grid ColumnSpacing="16">
+            <Border Style="{StaticResource SettingsCardStyle}">
+            <StackPanel Spacing="0">
+            <Grid ColumnSpacing="24" Margin="0,0,0,16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="180" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="AutoStartHeader" VerticalAlignment="Center" />
+                <TextBlock x:Name="AutoStartHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
                 <ToggleSwitch Grid.Column="1" x:Name="AutoStartSwitch" VerticalAlignment="Center"
                               Toggled="AutoStartSwitch_Toggled" />
             </Grid>
+            <Rectangle Height="1" Fill="{ThemeResource CardStrokeColorDefaultBrush}" Opacity="0.7" Margin="0,0,0,16" />
 
-            <Grid ColumnSpacing="16">
+            <Grid ColumnSpacing="24" Margin="0,0,0,16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="180" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="LanguageHeader" VerticalAlignment="Center" />
-                <ComboBox Grid.Column="1" x:Name="LanguageComboBox" MinWidth="160"
+                <TextBlock x:Name="LanguageHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
+                <ComboBox Grid.Column="1" x:Name="LanguageComboBox" HorizontalAlignment="Stretch"
                           SelectionChanged="LanguageComboBox_SelectionChanged" />
             </Grid>
+            <Rectangle Height="1" Fill="{ThemeResource CardStrokeColorDefaultBrush}" Opacity="0.7" Margin="0,0,0,16" />
 
-            <Grid ColumnSpacing="16">
+            <Grid ColumnSpacing="24" Margin="0,0,0,16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="180" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="ThemeHeader" VerticalAlignment="Center" />
-                <ComboBox Grid.Column="1" x:Name="ThemeComboBox" MinWidth="160"
+                <TextBlock x:Name="ThemeHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
+                <ComboBox Grid.Column="1" x:Name="ThemeComboBox" HorizontalAlignment="Stretch"
                           SelectionChanged="ThemeComboBox_SelectionChanged" />
             </Grid>
+            <Rectangle Height="1" Fill="{ThemeResource CardStrokeColorDefaultBrush}" Opacity="0.7" Margin="0,0,0,16" />
 
-            <Grid ColumnSpacing="16">
+            <Grid ColumnSpacing="24" Margin="0,0,0,16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="300" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="ConfigPathHeader" VerticalAlignment="Center" />
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                <TextBlock x:Name="ConfigPathHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
                     <RadioButton x:Name="UserConfigRadioButton" GroupName="config"
                                  Checked="UserConfigRadioButton_Checked" />
                     <RadioButton x:Name="AppConfigRadioButton" GroupName="config"
@@ -63,11 +66,11 @@
             <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="180" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="WordSelectionIntervalHeader" VerticalAlignment="Center"
+                <TextBlock x:Name="WordSelectionIntervalHeader" Style="{StaticResource SettingsFieldLabelStyle}"
                            TextWrapping="Wrap" />
-                <NumberBox Grid.Column="1" x:Name="WordSelectionIntervalNumberBox" Minimum="100" Maximum="1000"
+                <NumberBox Grid.Column="1" x:Name="WordSelectionIntervalNumberBox" HorizontalAlignment="Stretch" Minimum="100" Maximum="1000"
                            SmallChange="100" LargeChange="100" SpinButtonPlacementMode="Compact"
                            ValueChanged="WordSelectionIntervalNumberBox_ValueChanged" />
             </Grid>

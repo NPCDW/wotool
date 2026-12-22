@@ -72,6 +72,9 @@ internal static class Strings
     public static string WordFileExtractWindow_ExtractFinishOutput => Get(nameof(WordFileExtractWindow_ExtractFinishOutput));
 
     public static string Setting_Title => Get(nameof(Setting_Title));
+    public static string Setting_Workspace => Get(nameof(Setting_Workspace));
+    public static string Setting_Preferences => Get(nameof(Setting_Preferences));
+    public static string Setting_PreferencesDescription => Get(nameof(Setting_PreferencesDescription));
     public static string Setting_Common => Get(nameof(Setting_Common));
     public static string Setting_OCR => Get(nameof(Setting_OCR));
     public static string Setting_MachineTranslate => Get(nameof(Setting_MachineTranslate));

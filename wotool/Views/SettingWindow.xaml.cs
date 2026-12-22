@@ -17,6 +17,10 @@ public sealed partial class SettingWindow : Window
         InitializeComponent();
         Title = Strings.Setting_Title;
         AppTitleTextBlock.Text = Strings.Setting_Title;
+        WindowContextTextBlock.Text = Strings.Setting_Title;
+        WorkspaceLabelTextBlock.Text = Strings.Setting_Workspace;
+        PreferencesTextBlock.Text = Strings.Setting_Preferences;
+        PreferencesDescriptionTextBlock.Text = Strings.Setting_PreferencesDescription;
         CommonNavText.Text = Strings.Setting_Common;
         OcrNavText.Text = Strings.Setting_OCR;
         TranslateNavText.Text = Strings.Setting_MachineTranslate;
@@ -81,6 +85,10 @@ public sealed partial class SettingWindow : Window
     {
         Title = Strings.Setting_Title;
         AppTitleTextBlock.Text = Strings.Setting_Title;
+        WindowContextTextBlock.Text = Strings.Setting_Title;
+        WorkspaceLabelTextBlock.Text = Strings.Setting_Workspace;
+        PreferencesTextBlock.Text = Strings.Setting_Preferences;
+        PreferencesDescriptionTextBlock.Text = Strings.Setting_PreferencesDescription;
         CommonNavText.Text = Strings.Setting_Common;
         OcrNavText.Text = Strings.Setting_OCR;
         TranslateNavText.Text = Strings.Setting_MachineTranslate;

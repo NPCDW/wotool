@@ -64,6 +64,15 @@
   <data name="Setting_Title" xml:space="preserve">
     <value>Setting</value>
   </data>
+  <data name="Setting_Workspace" xml:space="preserve">
+    <value>WORKSPACE</value>
+  </data>
+  <data name="Setting_Preferences" xml:space="preserve">
+    <value>Preferences</value>
+  </data>
+  <data name="Setting_PreferencesDescription" xml:space="preserve">
+    <value>Configure how you work</value>
+  </data>
   <data name="Setting_Theme" xml:space="preserve">
     <value>Theme</value>
   </data>

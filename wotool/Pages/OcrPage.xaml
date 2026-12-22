@@ -5,15 +5,14 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="mc" Loaded="Page_Loaded">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="18" Margin="28,24,28,32">
-            <StackPanel Spacing="5">
-                <TextBlock x:Name="DefaultOcrHeader" FontSize="26" FontWeight="SemiBold" />
-                <TextBlock Text="选择默认识别服务、识别方式和语言" Opacity="0.68" />
+        <StackPanel Spacing="22" Margin="36,30,36,40">
+            <StackPanel Spacing="7">
+                <TextBlock x:Name="DefaultOcrHeader" Style="{StaticResource SettingsPageTitleStyle}" />
+                <TextBlock Text="选择默认识别服务、识别方式和语言" Style="{StaticResource SettingsPageDescriptionStyle}" />
             </StackPanel>
-            <Border Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Border Style="{StaticResource SettingsCardStyle}">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="默认识别" FontWeight="SemiBold" />
+                    <TextBlock Text="默认识别" Style="{StaticResource SettingsSectionTitleStyle}" />
                     <Grid ColumnSpacing="10">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="1.5*"/><ColumnDefinition Width="1.5*"/></Grid.ColumnDefinitions>
                         <ComboBox x:Name="DefaultOcrProvideComboBox" Grid.Column="0" HorizontalAlignment="Stretch"
@@ -25,10 +24,9 @@
                     </Grid>
                 </StackPanel>
             </Border>
-            <Border Padding="18" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Border Style="{StaticResource SettingsCardStyle}">
                 <StackPanel Spacing="14">
-                    <TextBlock Text="服务凭据" FontWeight="SemiBold" />
+                    <TextBlock Text="服务凭据" Style="{StaticResource SettingsSectionTitleStyle}" />
                     <StackPanel Spacing="12">
                         <Grid ColumnSpacing="12" RowSpacing="8">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
