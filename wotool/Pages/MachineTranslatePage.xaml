@@ -59,8 +59,8 @@
                 <StackPanel Spacing="10">
                     <TextBlock x:Name="AiProviderHeader" Style="{StaticResource SettingsSectionTitleStyle}" />
                     <TextBlock Text="一个服务商可配置多个模型，兼容 OpenAI 接口" Style="{StaticResource SettingsPageDescriptionStyle}" />
-                    <Button x:Name="AddAiProviderButton" Content="添加服务商" Click="AddAiProviderButton_Click" HorizontalAlignment="Left" />
                     <StackPanel x:Name="AiProviderPanel" Spacing="8" />
+                    <Button x:Name="AddAiProviderButton" Content="添加服务商" Click="AddAiProviderButton_Click" HorizontalAlignment="Left" />
                     <HyperlinkButton x:Name="AiProviderNote" Content="OpenAI" NavigateUri="https://github.com/for-the-zero/Free-LLM-Collection" HorizontalAlignment="Left" />
                 </StackPanel>
             </Border>
