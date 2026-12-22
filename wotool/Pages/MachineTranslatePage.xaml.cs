@@ -245,11 +245,7 @@ public sealed partial class MachineTranslatePage : Page
         return new Border
         {
             Child = root,
-            Padding = new Thickness(16),
-            BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(10),
-            Background = Application.Current.Resources["CardBackgroundFillColorDefaultBrush"] as Microsoft.UI.Xaml.Media.Brush,
-            BorderBrush = Application.Current.Resources["CardStrokeColorDefaultBrush"] as Microsoft.UI.Xaml.Media.Brush
+            Style = Application.Current.Resources["SettingsCardStyle"] as Style
         };
     }
 

@@ -47,7 +47,6 @@
                         IsPaneToggleButtonVisible="False"
                         AlwaysShowHeader="False"
                         Background="Transparent"
-                        PaneBackground="Transparent"
                         SelectionFollowsFocus="Disabled"
                         SelectionChanged="RootNavigation_SelectionChanged">
             <NavigationView.PaneHeader>
