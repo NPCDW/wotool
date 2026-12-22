@@ -13,9 +13,17 @@
             <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="Transparent" />
 
             <Style x:Key="SettingsPageTitleStyle" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="28" />
+                <Setter Property="FontSize" Value="30" />
                 <Setter Property="FontWeight" Value="SemiBold" />
                 <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+            </Style>
+            <Style x:Key="SettingsPageContentStyle" TargetType="StackPanel">
+                <Setter Property="Spacing" Value="20" />
+                <Setter Property="Margin" Value="32,26,32,36" />
+                <Setter Property="MaxWidth" Value="1000" />
+            </Style>
+            <Style x:Key="SettingsPageHeadingStyle" TargetType="StackPanel">
+                <Setter Property="Spacing" Value="6" />
             </Style>
             <Style x:Key="SettingsPageDescriptionStyle" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="14" />
@@ -23,9 +31,16 @@
                 <Setter Property="TextWrapping" Value="Wrap" />
             </Style>
             <Style x:Key="SettingsCardStyle" TargetType="Border">
-                <Setter Property="Padding" Value="22" />
-                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="Padding" Value="24" />
+                <Setter Property="CornerRadius" Value="16" />
                 <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+            <Style x:Key="SettingsNestedCardStyle" TargetType="Border">
+                <Setter Property="Padding" Value="16" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="Background" Value="{ThemeResource ControlFillColorSecondaryBrush}" />
                 <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
             </Style>
@@ -38,6 +53,33 @@
                 <Setter Property="FontSize" Value="14" />
                 <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
                 <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="SettingsRowIconStyle" TargetType="FontIcon">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="SettingsDividerStyle" TargetType="Rectangle">
+                <Setter Property="Height" Value="1" />
+                <Setter Property="Fill" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="Opacity" Value="0.7" />
+            </Style>
+            <Style x:Key="SettingsCredentialLabelStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="SettingsCredentialGroupTitleStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+            </Style>
+            <Style x:Key="SettingsHotkeyBoxStyle" TargetType="TextBox">
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="TextAlignment" Value="Center" />
             </Style>
             <Style x:Key="SettingsNavigationItemStyle" TargetType="NavigationViewItem">
                 <Setter Property="Margin" Value="8,2" />

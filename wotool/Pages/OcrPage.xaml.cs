@@ -16,7 +16,7 @@ public sealed partial class OcrPage : Page
 
     private void Page_Loaded(object sender, RoutedEventArgs e)
     {
-        DefaultOcrHeader.Text = Strings.Setting_DefaultOCR;
+        DefaultOcrHeader.Text = Strings.Setting_OCR;
 
         DefaultOcrProvideComboBox.Items.Clear();
         AddItem(DefaultOcrProvideComboBox, "BaiduCloud", Strings.CloudService_BaiduCloud);

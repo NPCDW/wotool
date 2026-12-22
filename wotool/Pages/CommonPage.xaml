@@ -3,78 +3,84 @@
     x:Class="wotool.Pages.CommonPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="mc"
     Loaded="Page_Loaded">
-
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="22" Margin="36,30,36,40">
-            <StackPanel Spacing="7">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled">
+        <StackPanel Style="{StaticResource SettingsPageContentStyle}">
+            <StackPanel Style="{StaticResource SettingsPageHeadingStyle}">
                 <TextBlock x:Name="PageTitle" Style="{StaticResource SettingsPageTitleStyle}" />
                 <TextBlock x:Name="PageDescription" Style="{StaticResource SettingsPageDescriptionStyle}" />
             </StackPanel>
+
             <Border Style="{StaticResource SettingsCardStyle}">
-            <StackPanel Spacing="0">
-            <Grid ColumnSpacing="24" Margin="0,0,0,16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="180" />
-                </Grid.ColumnDefinitions>
-                <TextBlock x:Name="AutoStartHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
-                <ToggleSwitch Grid.Column="1" x:Name="AutoStartSwitch" VerticalAlignment="Center"
-                              Toggled="AutoStartSwitch_Toggled" />
-            </Grid>
-            <Rectangle Height="1" Fill="{ThemeResource CardStrokeColorDefaultBrush}" Opacity="0.7" Margin="0,0,0,16" />
-
-            <Grid ColumnSpacing="24" Margin="0,0,0,16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="180" />
-                </Grid.ColumnDefinitions>
-                <TextBlock x:Name="LanguageHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
-                <ComboBox Grid.Column="1" x:Name="LanguageComboBox" HorizontalAlignment="Stretch"
-                          SelectionChanged="LanguageComboBox_SelectionChanged" />
-            </Grid>
-            <Rectangle Height="1" Fill="{ThemeResource CardStrokeColorDefaultBrush}" Opacity="0.7" Margin="0,0,0,16" />
-
-            <Grid ColumnSpacing="24" Margin="0,0,0,16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="180" />
-                </Grid.ColumnDefinitions>
-                <TextBlock x:Name="ThemeHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
-                <ComboBox Grid.Column="1" x:Name="ThemeComboBox" HorizontalAlignment="Stretch"
-                          SelectionChanged="ThemeComboBox_SelectionChanged" />
-            </Grid>
-            <Rectangle Height="1" Fill="{ThemeResource CardStrokeColorDefaultBrush}" Opacity="0.7" Margin="0,0,0,16" />
-
-            <Grid ColumnSpacing="24" Margin="0,0,0,16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="300" />
-                </Grid.ColumnDefinitions>
-                <TextBlock x:Name="ConfigPathHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
-                    <RadioButton x:Name="UserConfigRadioButton" GroupName="config"
-                                 Checked="UserConfigRadioButton_Checked" />
-                    <RadioButton x:Name="AppConfigRadioButton" GroupName="config"
-                                 Checked="AppConfigRadioButton_Checked" />
-                    <Button x:Name="OpenConfigButton" Click="OpenConfigButton_Click" />
+                <StackPanel Spacing="18">
+                    <Grid ColumnSpacing="16" MinHeight="36">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1.2*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xE7E8;" Style="{StaticResource SettingsRowIconStyle}" />
+                        <TextBlock Grid.Column="1" x:Name="AutoStartHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
+                        <ToggleSwitch Grid.Column="2" x:Name="AutoStartSwitch" HorizontalAlignment="Right"
+                                      AutomationProperties.LabeledBy="{Binding ElementName=AutoStartHeader}"
+                                      Toggled="AutoStartSwitch_Toggled" />
+                    </Grid>
+                    <Rectangle Style="{StaticResource SettingsDividerStyle}" />
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1.2*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xE8C1;" Style="{StaticResource SettingsRowIconStyle}" />
+                        <TextBlock Grid.Column="1" x:Name="LanguageHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
+                        <ComboBox Grid.Column="2" x:Name="LanguageComboBox" HorizontalAlignment="Stretch"
+                                  AutomationProperties.LabeledBy="{Binding ElementName=LanguageHeader}"
+                                  SelectionChanged="LanguageComboBox_SelectionChanged" />
+                    </Grid>
+                    <Rectangle Style="{StaticResource SettingsDividerStyle}" />
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1.2*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xE790;" Style="{StaticResource SettingsRowIconStyle}" />
+                        <TextBlock Grid.Column="1" x:Name="ThemeHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
+                        <ComboBox Grid.Column="2" x:Name="ThemeComboBox" HorizontalAlignment="Stretch"
+                                  AutomationProperties.LabeledBy="{Binding ElementName=ThemeHeader}"
+                                  SelectionChanged="ThemeComboBox_SelectionChanged" />
+                    </Grid>
                 </StackPanel>
-            </Grid>
+            </Border>
 
-            <Grid ColumnSpacing="16">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="180" />
-                </Grid.ColumnDefinitions>
-                <TextBlock x:Name="WordSelectionIntervalHeader" Style="{StaticResource SettingsFieldLabelStyle}"
-                           TextWrapping="Wrap" />
-                <NumberBox Grid.Column="1" x:Name="WordSelectionIntervalNumberBox" HorizontalAlignment="Stretch" Minimum="100" Maximum="1000"
-                           SmallChange="100" LargeChange="100" SpinButtonPlacementMode="Compact"
-                           ValueChanged="WordSelectionIntervalNumberBox_ValueChanged" />
-            </Grid>
-            </StackPanel>
+            <Border Style="{StaticResource SettingsCardStyle}">
+                <StackPanel Spacing="14">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="ConfigPathHeader" Style="{StaticResource SettingsSectionTitleStyle}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        <Button Grid.Column="1" x:Name="OpenConfigButton" Click="OpenConfigButton_Click" />
+                    </Grid>
+                    <StackPanel Spacing="4">
+                        <RadioButton x:Name="UserConfigRadioButton" GroupName="config" Checked="UserConfigRadioButton_Checked" />
+                        <RadioButton x:Name="AppConfigRadioButton" GroupName="config" Checked="AppConfigRadioButton_Checked" />
+                    </StackPanel>
+                    <Rectangle Style="{StaticResource SettingsDividerStyle}" />
+                    <Grid ColumnSpacing="20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1.2*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="WordSelectionIntervalHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
+                        <NumberBox Grid.Column="1" x:Name="WordSelectionIntervalNumberBox" HorizontalAlignment="Stretch"
+                                   AutomationProperties.LabeledBy="{Binding ElementName=WordSelectionIntervalHeader}"
+                                   Minimum="100" Maximum="1000" SmallChange="100" LargeChange="100" SpinButtonPlacementMode="Compact"
+                                   ValueChanged="WordSelectionIntervalNumberBox_ValueChanged" />
+                    </Grid>
+                </StackPanel>
             </Border>
         </StackPanel>
     </ScrollViewer>

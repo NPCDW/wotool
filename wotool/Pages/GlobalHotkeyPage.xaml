@@ -3,30 +3,55 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Loaded="Page_Loaded">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="22" Margin="36,30,36,40">
-            <StackPanel Spacing="7">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled">
+        <StackPanel Style="{StaticResource SettingsPageContentStyle}">
+            <StackPanel Style="{StaticResource SettingsPageHeadingStyle}">
                 <TextBlock x:Name="PageTitle" Style="{StaticResource SettingsPageTitleStyle}" />
                 <TextBlock x:Name="PageDescription" Style="{StaticResource SettingsPageDescriptionStyle}" />
             </StackPanel>
+
             <Border Style="{StaticResource SettingsCardStyle}">
-                <StackPanel Spacing="0">
-                    <Grid ColumnSpacing="18" Margin="0,0,0,18">
-                        <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel Spacing="20">
+                    <Grid ColumnSpacing="20" RowSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1.2*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
                         <TextBlock x:Name="OcrHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
-                        <TextBox Grid.Column="1" x:Name="OcrHotKeyTextBox" MinWidth="180" IsReadOnly="True" PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
-                        <TextBlock Grid.Column="2" x:Name="OcrHotKeyConflictLabel" VerticalAlignment="Center" Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="Collapsed" />
+                        <TextBox Grid.Column="1" x:Name="OcrHotKeyTextBox" IsReadOnly="True"
+                                 Style="{StaticResource SettingsHotkeyBoxStyle}"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=OcrHeader}"
+                                 PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" x:Name="OcrHotKeyConflictLabel" TextWrapping="Wrap"
+                                   AutomationProperties.LiveSetting="Polite"
+                                   Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="Collapsed" />
                     </Grid>
-                    <Rectangle Height="1" Fill="{ThemeResource CardStrokeColorDefaultBrush}" Opacity="0.7" Margin="0,0,0,18" />
-                    <Grid ColumnSpacing="18" Margin="0,0,0,20">
-                        <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <Rectangle Style="{StaticResource SettingsDividerStyle}" />
+                    <Grid ColumnSpacing="20" RowSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1.2*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
                         <TextBlock x:Name="WordTranslationHeader" Style="{StaticResource SettingsFieldLabelStyle}" />
-                        <TextBox Grid.Column="1" x:Name="GetWordsTranslateHotKeyTextBox" MinWidth="180" IsReadOnly="True" PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
-                        <TextBlock Grid.Column="2" x:Name="GetWordsTranslateHotKeyConflictLabel" VerticalAlignment="Center" Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="Collapsed" />
+                        <TextBox Grid.Column="1" x:Name="GetWordsTranslateHotKeyTextBox" IsReadOnly="True"
+                                 Style="{StaticResource SettingsHotkeyBoxStyle}"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=WordTranslationHeader}"
+                                 PreviewKeyDown="HotKeyTextBox_PreviewKeyDown" />
+                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" x:Name="GetWordsTranslateHotKeyConflictLabel" TextWrapping="Wrap"
+                                   AutomationProperties.LiveSetting="Polite"
+                                   Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="Collapsed" />
                     </Grid>
-                    <Button x:Name="ResetButton" Click="ResetButton_Click" HorizontalAlignment="Right" />
                 </StackPanel>
             </Border>
+            <Button x:Name="ResetButton" Click="ResetButton_Click" HorizontalAlignment="Right" />
         </StackPanel>
     </ScrollViewer>
 </Page>

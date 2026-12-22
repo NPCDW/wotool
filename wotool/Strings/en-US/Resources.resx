@@ -700,4 +700,79 @@
   <data name="Language_zu" xml:space="preserve">
     <value>Zulu</value>
   </data>
+  <data name="Setting_OcrDescription" xml:space="preserve">
+    <value>Choose the service, recognition mode, and language for OCR.</value>
+  </data>
+  <data name="Setting_OcrDefaultsDescription" xml:space="preserve">
+    <value>Choose a service, then select its recognition mode and language.</value>
+  </data>
+  <data name="Setting_ServiceCredentials" xml:space="preserve">
+    <value>Service credentials</value>
+  </data>
+  <data name="Setting_CredentialDescription" xml:space="preserve">
+    <value>Enter the credentials for the services you use. They are saved in your local configuration.</value>
+  </data>
+  <data name="Setting_OcrService" xml:space="preserve">
+    <value>OCR service</value>
+  </data>
+  <data name="Setting_OcrType" xml:space="preserve">
+    <value>Recognition mode</value>
+  </data>
+  <data name="Setting_OcrLanguage" xml:space="preserve">
+    <value>Recognition language</value>
+  </data>
+  <data name="Setting_TranslateDescription" xml:space="preserve">
+    <value>Choose your translation service, languages, and credentials.</value>
+  </data>
+  <data name="Setting_TranslateDefaultsDescription" xml:space="preserve">
+    <value>Choose a service and the source and target languages you use most.</value>
+  </data>
+  <data name="Setting_TranslateService" xml:space="preserve">
+    <value>Translation service</value>
+  </data>
+  <data name="Setting_AiProvider" xml:space="preserve">
+    <value>AI provider</value>
+  </data>
+  <data name="Setting_AiModelLabel" xml:space="preserve">
+    <value>AI model</value>
+  </data>
+  <data name="Setting_SourceLanguage" xml:space="preserve">
+    <value>Source language</value>
+  </data>
+  <data name="Setting_TargetLanguage" xml:space="preserve">
+    <value>Target language</value>
+  </data>
+  <data name="Setting_TranslateCredentials" xml:space="preserve">
+    <value>Translation credentials</value>
+  </data>
+  <data name="Setting_TranslateCredentialsDescription" xml:space="preserve">
+    <value>Enter credentials for the services you use. Leave other services blank.</value>
+  </data>
+  <data name="Setting_AiProviderDescription" xml:space="preserve">
+    <value>Add OpenAI-compatible providers and manage their models.</value>
+  </data>
+  <data name="Setting_AboutDescription" xml:space="preserve">
+    <value>App information, open source license, and feedback.</value>
+  </data>
+  <data name="Setting_CopyEmail" xml:space="preserve">
+    <value>Copy email address</value>
+  </data>
+  <data name="Setting_TencentOcrDocumentation" xml:space="preserve">
+    <value>Tencent Cloud OCR documentation</value>
+  </data>
+  <data name="Setting_BaiduOcrDocumentation" xml:space="preserve">
+    <value>Baidu Cloud OCR documentation</value>
+  </data>
+  <data name="Setting_SpaceOcrDocumentation" xml:space="preserve">
+    <value>SpaceOCR API documentation</value>
+  </data>
+  <data name="Setting_BaiduTranslateDocumentation" xml:space="preserve">
+    <value>Baidu Translate platform</value>
+  </data>
+  <data name="Setting_DeeplxDocumentation" xml:space="preserve">
+    <value>DeepLX project page</value>
+  </data>
+  <data name="Setting_AiProviders" xml:space="preserve">
+    <value>AI providers</value>
+  </data>
 </root>

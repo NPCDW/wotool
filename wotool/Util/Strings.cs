@@ -71,6 +71,32 @@ internal static class Strings
     public static string WordFileExtractWindow_ExtractFileOutput => Get(nameof(WordFileExtractWindow_ExtractFileOutput));
     public static string WordFileExtractWindow_ExtractFinishOutput => Get(nameof(WordFileExtractWindow_ExtractFinishOutput));
 
+    public static string Setting_OcrDescription => Get(nameof(Setting_OcrDescription));
+    public static string Setting_OcrDefaultsDescription => Get(nameof(Setting_OcrDefaultsDescription));
+    public static string Setting_ServiceCredentials => Get(nameof(Setting_ServiceCredentials));
+    public static string Setting_CredentialDescription => Get(nameof(Setting_CredentialDescription));
+    public static string Setting_OcrService => Get(nameof(Setting_OcrService));
+    public static string Setting_OcrType => Get(nameof(Setting_OcrType));
+    public static string Setting_OcrLanguage => Get(nameof(Setting_OcrLanguage));
+    public static string Setting_TranslateDescription => Get(nameof(Setting_TranslateDescription));
+    public static string Setting_TranslateDefaultsDescription => Get(nameof(Setting_TranslateDefaultsDescription));
+    public static string Setting_TranslateService => Get(nameof(Setting_TranslateService));
+    public static string Setting_AiProvider => Get(nameof(Setting_AiProvider));
+    public static string Setting_AiModelLabel => Get(nameof(Setting_AiModelLabel));
+    public static string Setting_SourceLanguage => Get(nameof(Setting_SourceLanguage));
+    public static string Setting_TargetLanguage => Get(nameof(Setting_TargetLanguage));
+    public static string Setting_TranslateCredentials => Get(nameof(Setting_TranslateCredentials));
+    public static string Setting_TranslateCredentialsDescription => Get(nameof(Setting_TranslateCredentialsDescription));
+    public static string Setting_AiProviderDescription => Get(nameof(Setting_AiProviderDescription));
+    public static string Setting_AboutDescription => Get(nameof(Setting_AboutDescription));
+    public static string Setting_CopyEmail => Get(nameof(Setting_CopyEmail));
+    public static string Setting_TencentOcrDocumentation => Get(nameof(Setting_TencentOcrDocumentation));
+    public static string Setting_BaiduOcrDocumentation => Get(nameof(Setting_BaiduOcrDocumentation));
+    public static string Setting_SpaceOcrDocumentation => Get(nameof(Setting_SpaceOcrDocumentation));
+    public static string Setting_BaiduTranslateDocumentation => Get(nameof(Setting_BaiduTranslateDocumentation));
+    public static string Setting_DeeplxDocumentation => Get(nameof(Setting_DeeplxDocumentation));
+    public static string Setting_AiProviders => Get(nameof(Setting_AiProviders));
+
     public static string Setting_Title => Get(nameof(Setting_Title));
     public static string Setting_Workspace => Get(nameof(Setting_Workspace));
     public static string Setting_Preferences => Get(nameof(Setting_Preferences));

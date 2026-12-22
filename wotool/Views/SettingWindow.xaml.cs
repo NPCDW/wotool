@@ -17,7 +17,6 @@ public sealed partial class SettingWindow : Window
         InitializeComponent();
         Title = Strings.Setting_Title;
         AppTitleTextBlock.Text = Strings.Setting_Title;
-        WindowContextTextBlock.Text = Strings.Setting_Title;
         WorkspaceLabelTextBlock.Text = Strings.Setting_Workspace;
         PreferencesTextBlock.Text = Strings.Setting_Preferences;
         PreferencesDescriptionTextBlock.Text = Strings.Setting_PreferencesDescription;
@@ -30,7 +29,10 @@ public sealed partial class SettingWindow : Window
         SetTitleBar(AppTitleBar);
         var handle = WindowNative.GetWindowHandle(this);
         var scale = ScreenshotHelper.GetScaleFactor(handle);
-        AppWindow.Resize(new Windows.Graphics.SizeInt32((int)(900 * scale), (int)(650 * scale)));
+        var display = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Primary);
+        AppWindow.Resize(new Windows.Graphics.SizeInt32(
+            System.Math.Min((int)(1000 * scale), display.WorkArea.Width),
+            System.Math.Min((int)(760 * scale), display.WorkArea.Height)));
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
             presenter.IsResizable = true;
@@ -55,6 +57,13 @@ public sealed partial class SettingWindow : Window
     private void RootNavigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
         if (args.SelectedItem is NavigationViewItem { Tag: string tag }) Navigate(tag);
+    }
+    private void RootNavigation_DisplayModeChanged(NavigationView sender, NavigationViewDisplayModeChangedEventArgs args)
+    {
+        var expanded = args.DisplayMode == NavigationViewDisplayMode.Expanded;
+        if (NavigationHeader != null)
+            NavigationHeader.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
+        sender.IsPaneToggleButtonVisible = !expanded;
     }
     private void Navigate(string tag)
     {
@@ -85,7 +94,6 @@ public sealed partial class SettingWindow : Window
     {
         Title = Strings.Setting_Title;
         AppTitleTextBlock.Text = Strings.Setting_Title;
-        WindowContextTextBlock.Text = Strings.Setting_Title;
         WorkspaceLabelTextBlock.Text = Strings.Setting_Workspace;
         PreferencesTextBlock.Text = Strings.Setting_Preferences;
         PreferencesDescriptionTextBlock.Text = Strings.Setting_PreferencesDescription;

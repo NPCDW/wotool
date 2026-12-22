@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Automation;
 using wotool.Entity;
 using wotool.Util;
 namespace wotool.Pages;
@@ -17,9 +18,9 @@ public sealed partial class MachineTranslatePage : Page
 
     private void Page_Loaded(object sender, RoutedEventArgs e)
     {
-        DefaultTranslateHeader.Text = Strings.Setting_defaultMachineTranslate;
+        DefaultTranslateHeader.Text = Strings.Setting_MachineTranslate;
         GoogleCloudNote.Text = Strings.CloudService_GoogleCloud + ": " + Strings.Setting_GoogleFreeTranslate;
-        AiProviderHeader.Text = Strings.Setting_AiProviderHeader;
+        AiProviderHeader.Text = Strings.Setting_AiProviders;
         AddAiProviderButton.Content = Strings.Setting_AddAiProvider;
         AiProviderNote.Content = Strings.CloudService_AI;
 
@@ -98,8 +99,7 @@ public sealed partial class MachineTranslatePage : Page
         if (provide == null) return;
 
         var isAi = provide == GlobalConfig.Translate.TranslateProvideEnum.Ai.ToString();
-        AiProviderComboBox.Visibility = isAi ? Visibility.Visible : Visibility.Collapsed;
-        AiModelComboBox.Visibility = isAi ? Visibility.Visible : Visibility.Collapsed;
+        AiSelectionPanel.Visibility = isAi ? Visibility.Visible : Visibility.Collapsed;
 
         if (_pageLoaded)
             GlobalConfig.Translate.DefaultTranslateProvide = (GlobalConfig.Translate.TranslateProvideEnum)Enum.Parse(
@@ -173,11 +173,14 @@ public sealed partial class MachineTranslatePage : Page
         AiProviderPanel.Children.Clear();
         if (GlobalConfig.Translate.AiProviders.Count == 0)
         {
-            AiProviderPanel.Children.Add(new TextBlock
+            AiProviderPanel.Children.Add(new Border
             {
-                Text = Strings.Setting_NoAiProvider,
-                Opacity = 0.75,
-                TextWrapping = TextWrapping.Wrap
+                Style = Application.Current.Resources["SettingsNestedCardStyle"] as Style,
+                Child = new TextBlock
+                {
+                    Text = Strings.Setting_NoAiProvider,
+                    Style = Application.Current.Resources["SettingsPageDescriptionStyle"] as Style
+                }
             });
             return;
         }
@@ -188,10 +191,15 @@ public sealed partial class MachineTranslatePage : Page
 
     private UIElement BuildAiProviderCard(AiProvider provider)
     {
-        var headerLabel = new TextBlock { Text = provider.ToString(), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
-        var removeProviderButton = new Button { Content = Strings.Setting_RemoveAiProvider };
+        var headerLabel = new TextBlock
+        {
+            Text = provider.ToString(),
+            Style = Application.Current.Resources["SettingsCredentialGroupTitleStyle"] as Style,
+            TextTrimming = TextTrimming.CharacterEllipsis
+        };
+        var removeProviderButton = CreateRemoveButton(Strings.Setting_RemoveAiProvider);
 
-        var header = new Grid();
+        var header = new Grid { ColumnSpacing = 12 };
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         headerLabel.VerticalAlignment = VerticalAlignment.Center;
@@ -200,10 +208,10 @@ public sealed partial class MachineTranslatePage : Page
         header.Children.Add(removeProviderButton);
 
         var nameInput = new TextBox { Text = provider.Name, Header = Strings.Setting_AiProviderName };
-        var urlInput = new TextBox { Text = provider.Url, Header = "Url" };
+        var urlInput = new TextBox { Text = provider.Url, Header = "URL" };
         var apiKeyInput = new PasswordBox { Password = provider.ApiKey, Header = "API Key" };
 
-        var modelPanel = new StackPanel { Spacing = 4 };
+        var modelPanel = new StackPanel { Spacing = 8 };
         foreach (var model in provider.Models) modelPanel.Children.Add(BuildAiModelRow(provider, model));
 
         var addModelButton = new Button { Content = Strings.Setting_AddAiModel };
@@ -231,10 +239,16 @@ public sealed partial class MachineTranslatePage : Page
             BuildAiProviderCards();
         };
 
-        var content = new StackPanel { Spacing = 8, Margin = new Thickness(0, 8, 0, 0) };
+        var content = new StackPanel { Spacing = 12, Margin = new Thickness(0, 12, 0, 0) };
         content.Children.Add(nameInput);
         content.Children.Add(urlInput);
         content.Children.Add(apiKeyInput);
+        content.Children.Add(new TextBlock
+        {
+            Text = Strings.Setting_AiModelLabel,
+            Style = Application.Current.Resources["SettingsCredentialGroupTitleStyle"] as Style,
+            Margin = new Thickness(0, 4, 0, 0)
+        });
         content.Children.Add(modelPanel);
         content.Children.Add(addModelButton);
 
@@ -245,14 +259,23 @@ public sealed partial class MachineTranslatePage : Page
         return new Border
         {
             Child = root,
-            Style = Application.Current.Resources["SettingsCardStyle"] as Style
+            Style = Application.Current.Resources["SettingsNestedCardStyle"] as Style
         };
+    }
+
+    private static Button CreateRemoveButton(string label)
+    {
+        var button = new Button { Content = new FontIcon { Glyph = "", FontSize = 14 } };
+        AutomationProperties.SetName(button, label);
+        ToolTipService.SetToolTip(button, label);
+        return button;
     }
 
     private UIElement BuildAiModelRow(AiProvider provider, AiProvider.AiModel model)
     {
         var modelInput = new TextBox { Text = model.Name, PlaceholderText = Strings.Setting_AiModel };
-        var removeModelButton = new Button { Content = Strings.Setting_RemoveAiModel };
+        AutomationProperties.SetName(modelInput, Strings.Setting_AiModel);
+        var removeModelButton = CreateRemoveButton(Strings.Setting_RemoveAiModel);
 
         var row = new Grid();
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });

@@ -20,8 +20,8 @@
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" Spacing="10" Margin="24,0,0,0" VerticalAlignment="Center">
                 <Border Width="30" Height="30" CornerRadius="9"
-                        Background="{ThemeResource AccentFillColorDefaultBrush}">
-                    <FontIcon Glyph="&#xE713;" FontSize="15" Foreground="White"
+                        Background="Transparent">
+                    <FontIcon Glyph="&#xE713;" FontSize="22"
                               HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
                 <StackPanel VerticalAlignment="Center">
@@ -30,9 +30,6 @@
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
             </StackPanel>
-            <TextBlock Grid.Column="1" x:Name="WindowContextTextBlock" Margin="0,0,24,0" FontSize="12"
-                       Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                       VerticalAlignment="Center" />
         </Grid>
 
         <Border Grid.Row="1" Margin="16,0,16,16" CornerRadius="18"
@@ -41,21 +38,24 @@
             <NavigationView x:Name="RootNavigation"
                         IsBackButtonVisible="Collapsed"
                         IsSettingsVisible="False"
-                        PaneDisplayMode="Left"
-                        OpenPaneLength="244"
+                        PaneDisplayMode="Auto"
+                        ExpandedModeThresholdWidth="860"
+                        CompactModeThresholdWidth="600"
+                        OpenPaneLength="224"
                         CompactPaneLength="64"
                         IsPaneToggleButtonVisible="False"
                         AlwaysShowHeader="False"
                         Background="Transparent"
                         SelectionFollowsFocus="Disabled"
+                        DisplayModeChanged="RootNavigation_DisplayModeChanged"
                         SelectionChanged="RootNavigation_SelectionChanged">
             <NavigationView.PaneHeader>
-                <StackPanel Margin="18,20,18,14" Spacing="4">
+                <StackPanel x:Name="NavigationHeader" Margin="18,20,18,14" Spacing="4">
                     <TextBlock x:Name="WorkspaceLabelTextBlock" FontSize="11" FontWeight="SemiBold"
                                Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
                     <TextBlock x:Name="PreferencesTextBlock" FontSize="20" FontWeight="SemiBold" />
                     <TextBlock x:Name="PreferencesDescriptionTextBlock" FontSize="12"
-                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                 </StackPanel>
             </NavigationView.PaneHeader>
             <NavigationView.MenuItems>
@@ -69,12 +69,15 @@
                         <TextBlock x:Name="OcrNavText" />
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
-                <NavigationViewItem x:Name="TranslateNavItem" Style="{StaticResource SettingsNavigationItemStyle}" Tag="translate" Icon="Keyboard">
+                <NavigationViewItem x:Name="TranslateNavItem" Style="{StaticResource SettingsNavigationItemStyle}" Tag="translate">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8C1;" />
+                    </NavigationViewItem.Icon>
                     <NavigationViewItem.Content>
                         <TextBlock x:Name="TranslateNavText" />
                     </NavigationViewItem.Content>
                 </NavigationViewItem>
-                <NavigationViewItem x:Name="HotkeyNavItem" Style="{StaticResource SettingsNavigationItemStyle}" Tag="hotkey" Icon="Setting">
+                <NavigationViewItem x:Name="HotkeyNavItem" Style="{StaticResource SettingsNavigationItemStyle}" Tag="hotkey" Icon="Keyboard">
                     <NavigationViewItem.Content>
                         <TextBlock x:Name="HotkeyNavText" />
                     </NavigationViewItem.Content>

@@ -700,4 +700,79 @@
   <data name="Language_zu" xml:space="preserve">
     <value>祖鲁语</value>
   </data>
+  <data name="Setting_OcrDescription" xml:space="preserve">
+    <value>选择默认识别服务、识别方式和语言</value>
+  </data>
+  <data name="Setting_OcrDefaultsDescription" xml:space="preserve">
+    <value>选择识别服务后，可配置对应的识别方式与语言。</value>
+  </data>
+  <data name="Setting_ServiceCredentials" xml:space="preserve">
+    <value>服务凭据</value>
+  </data>
+  <data name="Setting_CredentialDescription" xml:space="preserve">
+    <value>填写已启用服务提供的密钥；凭据会保存在本机配置中。</value>
+  </data>
+  <data name="Setting_OcrService" xml:space="preserve">
+    <value>识别服务</value>
+  </data>
+  <data name="Setting_OcrType" xml:space="preserve">
+    <value>识别方式</value>
+  </data>
+  <data name="Setting_OcrLanguage" xml:space="preserve">
+    <value>识别语言</value>
+  </data>
+  <data name="Setting_TranslateDescription" xml:space="preserve">
+    <value>设置默认翻译服务、语言和服务凭据</value>
+  </data>
+  <data name="Setting_TranslateDefaultsDescription" xml:space="preserve">
+    <value>选择服务并设置常用的源语言和目标语言。</value>
+  </data>
+  <data name="Setting_TranslateService" xml:space="preserve">
+    <value>翻译服务</value>
+  </data>
+  <data name="Setting_AiProvider" xml:space="preserve">
+    <value>AI 服务商</value>
+  </data>
+  <data name="Setting_AiModelLabel" xml:space="preserve">
+    <value>AI 模型</value>
+  </data>
+  <data name="Setting_SourceLanguage" xml:space="preserve">
+    <value>源语言</value>
+  </data>
+  <data name="Setting_TargetLanguage" xml:space="preserve">
+    <value>目标语言</value>
+  </data>
+  <data name="Setting_TranslateCredentials" xml:space="preserve">
+    <value>翻译服务凭据</value>
+  </data>
+  <data name="Setting_TranslateCredentialsDescription" xml:space="preserve">
+    <value>按需填写服务密钥；未使用的服务可以留空。</value>
+  </data>
+  <data name="Setting_AiProviderDescription" xml:space="preserve">
+    <value>添加兼容 OpenAI 接口的服务商，并在每个服务商下维护多个模型。</value>
+  </data>
+  <data name="Setting_AboutDescription" xml:space="preserve">
+    <value>应用信息、开源许可与反馈方式</value>
+  </data>
+  <data name="Setting_CopyEmail" xml:space="preserve">
+    <value>复制邮件地址</value>
+  </data>
+  <data name="Setting_TencentOcrDocumentation" xml:space="preserve">
+    <value>腾讯云 OCR 文档</value>
+  </data>
+  <data name="Setting_BaiduOcrDocumentation" xml:space="preserve">
+    <value>百度云 OCR 文档</value>
+  </data>
+  <data name="Setting_SpaceOcrDocumentation" xml:space="preserve">
+    <value>SpaceOCR API 文档</value>
+  </data>
+  <data name="Setting_BaiduTranslateDocumentation" xml:space="preserve">
+    <value>百度翻译开放平台</value>
+  </data>
+  <data name="Setting_DeeplxDocumentation" xml:space="preserve">
+    <value>DeepLX 项目主页</value>
+  </data>
+  <data name="Setting_AiProviders" xml:space="preserve">
+    <value>AI 服务商</value>
+  </data>
 </root>
