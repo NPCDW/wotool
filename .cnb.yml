@@ -13,7 +13,7 @@ $:
         - name: project
           script: |
             cd /root/
-            git clone --dept=1 https://github.com/Koimsurai/Arke.git
+            git clone --depth=1 https://github.com/Koimsurai/Arke.git
       # 开发环境销毁前会执行该任务
       endStages:
         - name: end stage

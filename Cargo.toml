@@ -1,0 +1,54 @@
+[package]
+name = "wotool"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.89"
+authors = ["NPCDW"]
+license = "MIT"
+repository = "https://github.com/NPCDW/wotool"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+chrono = "0.4"
+cpui = "0.4.3"
+hmac = "0.12"
+jpeg-encoder = "0.6"
+md5 = "0.8"
+reqwest = { version = "0.12", features = ["blocking", "json", "gzip", "brotli", "deflate"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+arboard = { version = "3.6", default-features = false }
+ashpd = { version = "0.12", default-features = false, features = ["async-std"] }
+cpui-desktop = "0.4.3"
+futures-lite = "2"
+wl-clipboard-rs = "0.9"
+x11rb = { version = "0.13", features = ["image", "randr"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Security",
+    "Win32_System_DataExchange", "Win32_System_LibraryLoader", "Win32_System_Memory",
+    "Win32_System_ProcessStatus", "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package.cpui-render]
+opt-level = 2
+
+[profile.release]
+strip = true
+lto = "thin"

@@ -1,0 +1,27 @@
+1 24 "@ASSETS@/app.manifest"
+101 ICON "@ASSETS@/favicon.ico"
+102 CURSOR "@ASSETS@/Cross.cur"
+
+1 VERSIONINFO
+FILEVERSION @FILE_VERSION@
+PRODUCTVERSION @FILE_VERSION@
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "NPCDW"
+      VALUE "FileDescription", "wotool"
+      VALUE "FileVersion", "@VERSION@.0"
+      VALUE "OriginalFilename", "wotool.exe"
+      VALUE "ProductName", "wotool"
+      VALUE "ProductVersion", "@VERSION@"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END
