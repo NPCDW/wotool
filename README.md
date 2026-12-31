@@ -1,94 +1,136 @@
 # wotool
 
-[简体中文](README_zh.md)
+[简体中文](README_zh.md) · [Download](https://github.com/NPCDW/wotool/releases/latest) · [Build from source](#build-from-source)
 
-wotool is a screenshot OCR and translation app for Windows and Linux desktops, built with Rust and [CPUI](https://github.com/DEEIX-AI/cpui).
+wotool is a Windows and Linux tray app for reading text from screenshots and translating selected text. Press **F4** to capture text you can't select, or **F2** to translate a selection in another app.
 
-## Usage
+## Install
 
-Run `wotool.exe` on Windows or `./wotool` in a Linux desktop session. Click the tray icon to open Settings. Choose default providers under **Text recognition** and **Translation**, then enter the credentials, endpoint and model names required by each provider. Closing Settings saves your changes.
+Choose a package for your operating system and processor from [GitHub Releases](https://github.com/NPCDW/wotool/releases).
 
-- **Screenshot OCR** — Press `F4`. On Windows and Linux X11, drag over the frozen image of the monitor under the pointer. Release to start recognition, or press `Esc` or right-click to cancel. On Wayland, select and confirm the area in the desktop screenshot dialog.
-- **Translate selection** — Select text and press `F2`. Windows uses `Ctrl+Insert` to copy the selection. Linux reads the `PRIMARY` selection. Adjust the default 400 ms delay in General. If the Linux desktop or application restricts access to the selection, paste the text in the result window and click **Translate**.
-- **Results** — Edit the source text, run recognition again on the same screenshot or change the language, provider or model and translate again. Select **Set as default** to save your choices.
-- **Tray menu** — Right-click the icon to start either action, open Settings or exit. Closing the settings and result windows keeps wotool running in the tray.
+| Desktop | Package | How to start |
+| --- | --- | --- |
+| Windows 10 version 1809 or later, x64 | `wotool_<version>_x64-setup.exe` | Run the installer, then start wotool. |
+| Debian or Ubuntu, x64 or ARM64 | `.deb` | Install the package with your package manager, then run `wotool`. |
+| Linux, x64 or ARM64 | `.AppImage` | Make the file executable and launch it in an X11 or Wayland session. |
 
-General includes start at sign-in, English and Simplified Chinese interfaces, and system, light and dark themes. Global hotkeys lets you record shortcuts, check for conflicts and restore defaults.
+Click the tray icon to open **Settings**. Right-click it to run either action or choose **Quit**. Closing a window keeps wotool running. If the tray icon is missing, see [Linux desktop integration](#linux-desktop-integration).
 
-### Linux desktop integration
+## First use
 
-The tray uses StatusNotifierItem. GNOME users can add an AppIndicator extension. If no tray is detected, wotool opens Settings on launch. Run `./wotool` again to reopen Settings. The sidebar also provides buttons for OCR, translation and quitting.
+### Translate selected text with F2
 
-On Wayland, follow the desktop portal prompts to allow screenshots and global shortcuts. If the shortcuts are unavailable, bind these commands in your desktop's keyboard settings, using the absolute path to the executable.
+1. Open **Settings → Translation**. Under **Default translation**, choose **Google Translate** to try translation without an API key. The initial **AI translation** option requires a [provider and model](#translation-providers).
+2. Choose the target language and close Settings to save. Select a sentence in another app and press **F2**. The result window shows the source and its translation.
+3. To try another translation, edit **Source text**, change the languages or provider, and click **Translate**. Choose **Set as default** to reuse the current options.
+
+Windows copies the selection with `Ctrl+Insert`. Linux reads the `PRIMARY` selection. If **Source text** is empty, paste the text there and click **Translate**. You can adjust the 400 ms selection delay under **General**.
+
+### Recognize text in a screenshot with F4
+
+1. Open **Settings → Text recognition**, choose an [OCR provider](#ocr-providers) and recognition mode, enter the credentials, then close Settings.
+2. Press **F4**. On Windows and X11, the screen under the pointer freezes. Drag to select an area and release to start recognition. Press `Esc` or right-click to cancel. On Wayland, choose and confirm the area in the desktop screenshot dialog.
+3. Review the text in **Source text**. To retry with a different mode or provider, click **Recognize again**. This reuses the screenshot. To translate the result, correct any errors and click **Translate**.
+
+To change either shortcut, open **Settings → Global hotkeys**, click the current shortcut and press the new keys. **Restore defaults** resets both shortcuts.
+
+## Providers and data
+
+wotool sends the captured image to the selected OCR service. Translating sends the source text to the selected translation service. Each provider sets its own quotas and data handling terms. The local settings file stores API keys and other credentials as plain text.
+
+### OCR providers
+
+| Provider | Fields in Settings | Recognition options |
+| --- | --- | --- |
+| [Tencent Cloud](https://cloud.tencent.com/document/product/866/35945) | SecretId, SecretKey | General, Accurate, Handwriting |
+| [Baidu Cloud](https://cloud.baidu.com/doc/OCR/s/fk3h7xu7h) | API Key, Secret Key | General, Accurate, Handwriting |
+| [SpaceOCR](https://ocr.space/OCRAPI) | API Key | Engines 1, 2, 3 and 5, with a language selector |
+
+### Translation providers
+
+| Provider | What to enter under **Translation** |
+| --- | --- |
+| Google Translate | No credentials required. Uses an unofficial endpoint. |
+| [Baidu Translate](https://fanyi-api.baidu.com/product/113) | AppID and SecretKey |
+| [DeepLX](https://deeplx.owo.network/) | URL of your translation endpoint and its Authorization header value, if required |
+| AI translation | An OpenAI-compatible chat completions URL, API key and model name |
+
+For AI translation, click **Add provider** and give the provider a name. Enter the full URL, such as `https://api.openai.com/v1/chat/completions`. Fill in **API Key** and **Model**. Use **Add model** for additional models on the same endpoint. Under **Default translation**, select the provider and model and choose whether to **Stream** the response.
+
+## Linux desktop integration
+
+**Missing tray icon.** wotool uses StatusNotifierItem. GNOME users can enable an AppIndicator extension. If wotool can't create a tray icon, it opens Settings on startup. Run the same executable again to reopen Settings, for example with `wotool` for a Debian package. The sidebar includes **Screenshot OCR**, **Translate selection** and **Quit**.
+
+**Wayland permissions.** Install `xdg-desktop-portal` and the backend for your desktop, such as `xdg-desktop-portal-kde` or `xdg-desktop-portal-gnome`. Follow the desktop prompts for screenshots and global shortcuts. Support depends on the backend and its version.
+
+**Unavailable shortcuts.** Bind these commands in your desktop's keyboard settings. Replace `/path/to/wotool` with the absolute path to the executable or AppImage.
 
 ```sh
 /path/to/wotool --ocr
 /path/to/wotool --translate
 ```
 
-Commands go to the running instance if one exists. Use `./wotool --background` to start in the background and `./wotool --quit` to exit. Enabling start at sign-in creates `autostart/NPCDW.wotool.desktop` under the XDG configuration directory.
+Commands go to the running instance. Use `--background` to start in the background and `--quit` to exit. **Start at sign-in** creates `autostart/NPCDW.wotool.desktop` under the XDG configuration directory.
 
-## Providers
+## Settings and updates
 
-wotool sends the selected screenshot area to the configured OCR service and the text to the chosen translation service. See the providers’ documentation for quotas and availability.
+Under **General**, choose English or Simplified Chinese, select a system, light or dark theme, and configure startup. Click **Show file** to locate the active settings file.
 
-- [Tencent Cloud](https://cloud.tencent.com/document/product/866/35945) and [Baidu Cloud](https://cloud.baidu.com/doc/OCR/s/fk3h7xu7h) support general, high-accuracy and handwriting recognition.
-- [SpaceOCR](https://ocr.space/OCRAPI) supports engines 1, 2, 3 and 5 and multiple recognition languages.
-- Translation supports [Baidu Translate](https://fanyi-api.baidu.com/product/113), Google Translate (unofficial endpoint, no API key required) and DeepLX ([linux.do](https://linux.do/) or [self-hosted](https://deeplx.owo.network/)).
-- AI translation supports multiple OpenAI-compatible providers with multiple models each. Enter the full chat completions URL (for example, `https://api.openai.com/v1/chat/completions`), API key and model name. You can switch between streaming and ordinary responses.
+| Location | Settings file |
+| --- | --- |
+| Windows user folder | `%LOCALAPPDATA%\NPCDW\wotool\Config\Setting.json` |
+| Linux user folder | `~/.config/wotool/Setting.json`, or `$XDG_CONFIG_HOME/wotool/Setting.json` when the variable holds an absolute path |
+| **App folder** on either platform | `Config/Setting.json` beside the executable or AppImage |
 
-## Configuration and upgrades
+wotool remembers your chosen location. When loading older settings, it migrates the single `Translate.OpenAi` configuration to `Translate.AiProviders`.
 
-- Windows retains your previous settings location and defaults to `%LOCALAPPDATA%\NPCDW\wotool\Config\Setting.json`.
-- Linux uses `~/.config/wotool/Setting.json` by default or `$XDG_CONFIG_HOME/wotool/Setting.json` when `XDG_CONFIG_HOME` is an absolute path.
+To check for a new version, click **Settings → About → Check for updates**. On Windows and Linux AppImage releases, **Download and install** verifies the package signature before installation. Windows launches the installer. Linux replaces the AppImage in place. Choose **Quit** and reopen the AppImage to finish updating. For Debian packages and builds without an embedded update key, download the new package from [Releases](https://github.com/NPCDW/wotool/releases).
 
-In General you can locate the file or switch to `Config/Setting.json` in the app folder. Legacy `Translate.OpenAi` settings migrate automatically to `Translate.AiProviders`.
+## Build from source
 
-wotool checks for updates only when you click **Settings → About → Check for updates**. On Windows and Linux AppImage releases, click **Download and install** to download and verify the signed update. Windows launches the installer. Linux replaces the AppImage in place. Quit wotool from the tray and reopen it to use the new AppImage. For Deb packages and builds without an embedded update key, use the **Releases** link to upgrade manually.
+Install stable Rust 1.89 or newer. Run the Cargo commands from the repository root.
 
-## Build
+**Windows** requires the MSVC Rust toolchain, Visual Studio Build Tools with the **Desktop development with C++** workload, and the Windows SDK.
 
-Install stable Rust 1.89 or newer and run the commands for your platform from the project root.
-
-### Linux
-
-Use an X11 or Wayland desktop session. On Debian or Ubuntu, install the build tools, runtime libraries and fonts for Chinese text, then build and launch wotool.
+**Linux** requires an X11 or Wayland session to run the app. On Debian or Ubuntu, install the build tools, desktop libraries and fonts for Chinese text.
 
 ```sh
-sudo apt install build-essential pkg-config libssl-dev
-sudo apt install libxkbcommon0 libxkbcommon-x11-0 libx11-6 libxcursor1 libxi6 libxrandr2 libwayland-client0 libfontconfig1 xdg-utils fonts-noto-cjk
-cargo test --locked
-cargo build --release --locked
-./target/release/wotool
+sudo apt install build-essential pkg-config libssl-dev libxkbcommon-dev \
+  libxkbcommon-x11-dev libwayland-dev libfontconfig1-dev libx11-6 \
+  libxcursor1 libxi6 libxrandr2 xdg-utils fonts-noto-cjk
 ```
 
-Wayland also requires `xdg-desktop-portal` and a desktop backend such as `xdg-desktop-portal-kde` or `xdg-desktop-portal-gnome`. Screenshot and shortcut support depends on the backend and its version.
+Run the tests and build the release binary on either platform.
 
-### Windows
-
-Use Windows 10 1809 or later with the MSVC toolchain, Visual Studio Build Tools with the Desktop development with C++ workload, and the Windows SDK.
-
-```powershell
+```sh
 cargo test --locked
 cargo build --release --locked
 ```
 
-The resulting `target\release\wotool.exe` embeds the default settings, icon, cursor and application manifest.
+Launch `target\release\wotool.exe` on Windows or `./target/release/wotool` on Linux.
 
-### Releases and update signing
+<details>
+<summary>Maintainers · Release packages and update signing</summary>
 
-Before the first release, run `cargo install cargo-packager --version 0.11.8 --locked` and generate a key pair outside the repository with `cargo packager signer generate --path wotool.key`. In the GitHub repository, open Settings → Secrets and variables → Actions. Reuse the same keys for subsequent releases.
+Install the version of cargo-packager used by the [Build workflow](.github/workflows/build.yml). Before the first release, generate a key pair in a private directory outside the repository. Reuse it for later releases.
 
-- Set the variable `WOTOOL_UPDATE_PUBKEY` to the contents of `wotool.key.pub`.
-- Set the secret `CARGO_PACKAGER_SIGN_PRIVATE_KEY` to the contents of `wotool.key`. If you set a password, store it in the secret `CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD`.
+```sh
+cargo install cargo-packager --version 0.11.8 --locked
+cargo packager signer generate --path wotool.key
+```
 
-Bump the version in `Cargo.toml`, commit the matching `Cargo.lock` and push a Git tag. The Build workflow builds and signs Windows x64 NSIS and Linux x64 and ARM64 Deb and AppImage packages, then uploads the packages, signatures and `updater.json` to GitHub Releases. The updater compares the Cargo versions in the running app and the manifest.
+In the GitHub repository, open **Settings → Secrets and variables → Actions**.
 
-## Source layout
+| Type | Name | Value |
+| --- | --- | --- |
+| Variable | `WOTOOL_UPDATE_PUBKEY` | Contents of `wotool.key.pub` |
+| Secret | `CARGO_PACKAGER_SIGN_PRIVATE_KEY` | Contents of `wotool.key` |
+| Secret | `CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD` | Key password, if set |
 
-- `src/ui/` contains the CPUI settings and result windows and shared controls.
-- `src/desktop/` handles Windows and Linux integration, capture and configuration locations.
-- `src/services/` implements OCR and translation providers.
-- `src/config.rs` and `src/languages.rs` handle settings compatibility and provider language lists.
+Bump the version in `Cargo.toml`, commit the matching `Cargo.lock` and push a Git tag. The workflow builds, signs and verifies the packages, then publishes them with their signatures and `updater.json`. The updater compares the running Cargo version with the version in that manifest.
 
-The project began as a WPF rewrite of [NPCDW/WindowsFormsOCR](https://github.com/NPCDW/WindowsFormsOCR) on the `wpf` branch. It later moved to WinUI 3 and now uses Rust and CPUI.
+</details>
+
+## Project
+
+wotool began as a WPF rewrite of [WindowsFormsOCR](https://github.com/NPCDW/WindowsFormsOCR) on the `wpf` branch. It later moved to WinUI 3 and now uses Rust and [CPUI](https://github.com/DEEIX-AI/cpui). The project is available under the [MIT License](LICENSE).
