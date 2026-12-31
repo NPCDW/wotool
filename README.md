@@ -42,7 +42,9 @@ wotool sends the selected screenshot area to the configured OCR service and the 
 - Windows retains your previous settings location and defaults to `%LOCALAPPDATA%\NPCDW\wotool\Config\Setting.json`.
 - Linux uses `~/.config/wotool/Setting.json` by default or `$XDG_CONFIG_HOME/wotool/Setting.json` when `XDG_CONFIG_HOME` is an absolute path.
 
-In General you can locate the file or switch to `Config/Setting.json` in the app folder. Exit before upgrading, then replace the executable and keep the settings file. Legacy `Translate.OpenAi` settings migrate automatically to `Translate.AiProviders`.
+In General you can locate the file or switch to `Config/Setting.json` in the app folder. Legacy `Translate.OpenAi` settings migrate automatically to `Translate.AiProviders`.
+
+wotool checks for updates only when you click **Settings → About → Check for updates**. On Windows and Linux AppImage releases, click **Download and install** to download and verify the signed update. Windows launches the installer. Linux replaces the AppImage in place. Quit wotool from the tray and reopen it to use the new AppImage. For Deb packages and builds without an embedded update key, use the **Releases** link to upgrade manually.
 
 ## Build
 
@@ -72,6 +74,15 @@ cargo build --release --locked
 ```
 
 The resulting `target\release\wotool.exe` embeds the default settings, icon, cursor and application manifest.
+
+### Releases and update signing
+
+Before the first release, run `cargo install cargo-packager --version 0.11.8 --locked` and generate a key pair outside the repository with `cargo packager signer generate --path wotool.key`. In the GitHub repository, open Settings → Secrets and variables → Actions. Reuse the same keys for subsequent releases.
+
+- Set the variable `WOTOOL_UPDATE_PUBKEY` to the contents of `wotool.key.pub`.
+- Set the secret `CARGO_PACKAGER_SIGN_PRIVATE_KEY` to the contents of `wotool.key`. If you set a password, store it in the secret `CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD`.
+
+Bump the version in `Cargo.toml`, commit the matching `Cargo.lock` and push a Git tag. The Build workflow builds and signs Windows x64 NSIS and Linux x64 and ARM64 Deb and AppImage packages, then uploads the packages, signatures and `updater.json` to GitHub Releases. The updater compares the Cargo versions in the running app and the manifest.
 
 ## Source layout
 

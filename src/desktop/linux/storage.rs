@@ -9,6 +9,21 @@ use std::{
 
 use anyhow::{Context, Result, ensure};
 
+// AppImage mounts a temporary, read-only copy of the executable on each launch.
+pub fn appimage_path() -> Option<PathBuf> {
+    let image = PathBuf::from(env::var_os("APPIMAGE")?);
+    let mount = PathBuf::from(env::var_os("APPDIR")?);
+    (image.is_absolute() && mount.is_absolute() && env::current_exe().ok()?.starts_with(mount))
+        .then_some(image)
+}
+
+pub fn executable_path() -> std::io::Result<PathBuf> {
+    match appimage_path() {
+        Some(image) => Ok(image),
+        None => env::current_exe(),
+    }
+}
+
 fn config_dir() -> Result<PathBuf> {
     if let Some(dir) = env::var_os("XDG_CONFIG_HOME")
         .map(PathBuf::from)
@@ -110,7 +125,7 @@ fn entry(exe: &Path) -> Result<String> {
 pub fn set_autostart(enabled: bool) -> Result<()> {
     let file = entry_path()?;
     if enabled {
-        atomic_write(&file, entry(&env::current_exe()?)?.as_bytes())
+        atomic_write(&file, entry(&executable_path()?)?.as_bytes())
     } else {
         remove(&file)
     }

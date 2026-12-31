@@ -1,0 +1,143 @@
+name: Build
+
+on:
+  push:
+    tags: ["*"]
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: linux-x86_64
+            runner: ubuntu-24.04
+            formats: deb,appimage
+          - target: linux-aarch64
+            runner: ubuntu-24.04-arm
+            formats: deb,appimage
+          - target: windows-x86_64
+            runner: windows-latest
+            formats: nsis
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Validate updater signing configuration
+        shell: bash
+        env:
+          WOTOOL_UPDATE_PUBKEY: ${{ vars.WOTOOL_UPDATE_PUBKEY }}
+          CARGO_PACKAGER_SIGN_PRIVATE_KEY: ${{ secrets.CARGO_PACKAGER_SIGN_PRIVATE_KEY }}
+        run: |
+          : "${WOTOOL_UPDATE_PUBKEY:?Set the WOTOOL_UPDATE_PUBKEY repository variable}"
+          : "${CARGO_PACKAGER_SIGN_PRIVATE_KEY:?Set the CARGO_PACKAGER_SIGN_PRIVATE_KEY repository secret}"
+
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          cache: false
+
+      - name: Install Linux dependencies and AppImage runtime
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libssl-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libfontconfig1-dev
+          arch="$(uname -m)"
+          tool_dir="$HOME/.cache/.cargo-packager/AppImage"
+          mkdir -p "$tool_dir"
+          curl -fsSL --retry 3 "https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-$arch" -o "$tool_dir/AppRun-$arch"
+          chmod +x "$tool_dir/AppRun-$arch"
+
+      - name: Install cargo-packager
+        run: cargo install cargo-packager --version 0.11.8 --locked
+
+      - name: Build release binary
+        env:
+          WOTOOL_UPDATE_ENDPOINT: ${{ github.server_url }}/${{ github.repository }}/releases/latest/download/updater.json
+          WOTOOL_UPDATE_PUBKEY: ${{ vars.WOTOOL_UPDATE_PUBKEY }}
+        run: cargo build --locked --release
+
+      - name: Package release
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        run: cargo packager --release --formats ${{ matrix.formats }}
+
+      - name: Sign packages
+        shell: bash
+        env:
+          CARGO_PACKAGER_SIGN_PRIVATE_KEY: ${{ secrets.CARGO_PACKAGER_SIGN_PRIVATE_KEY }}
+          CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD: ${{ secrets.CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD }}
+        run: |
+          for package in target/packages/wotool_*; do
+            cargo packager signer sign "$package"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wotool-${{ matrix.target }}
+          path: target/packages/wotool_*
+          if-no-files-found: error
+
+  release:
+    needs: packages
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wotool-*
+          path: release
+          merge-multiple: true
+
+      - name: Verify package signatures
+        env:
+          WOTOOL_UPDATE_PUBKEY: ${{ vars.WOTOOL_UPDATE_PUBKEY }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y minisign
+          echo "$WOTOOL_UPDATE_PUBKEY" | base64 -d > "$RUNNER_TEMP/wotool.pub"
+          for package in release/*.{deb,AppImage,exe}; do
+            base64 -d "$package.sig" > "$RUNNER_TEMP/package.minisig"
+            minisign -V -p "$RUNNER_TEMP/wotool.pub" -m "$package" -x "$RUNNER_TEMP/package.minisig"
+          done
+
+      - name: Generate updater manifest
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import tomllib
+          from pathlib import Path
+          from urllib.parse import quote
+
+          version = tomllib.loads(Path("Cargo.toml").read_text())["package"]["version"]
+          tag = quote(os.environ["GITHUB_REF_NAME"], safe="")
+          repo = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}"
+          release = Path("release")
+          platforms = {}
+          for target, suffix, fmt in [
+              ("linux-x86_64", "x86_64.AppImage", "appimage"),
+              ("linux-aarch64", "aarch64.AppImage", "appimage"),
+              ("windows-x86_64", "x64-setup.exe", "nsis"),
+          ]:
+              package = release / f"wotool_{version}_{suffix}"
+              if not package.is_file():
+                  raise SystemExit(f"Missing package: {package}")
+              platforms[target] = {
+                  "url": f"{repo}/releases/download/{tag}/{quote(package.name)}",
+                  "signature": (release / f"{package.name}.sig").read_text().strip(),
+                  "format": fmt,
+              }
+          manifest = {"version": version, "platforms": platforms}
+          (release / "updater.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          PY
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release/*
+          fail_on_unmatched_files: true

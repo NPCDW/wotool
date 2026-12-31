@@ -16,6 +16,8 @@ use wotool::config::Hotkey;
 #[cfg(windows)]
 pub use keyboard::{Recorder, selection_reader};
 #[cfg(target_os = "linux")]
+pub use linux::storage::appimage_path;
+#[cfg(target_os = "linux")]
 pub use linux::{Instance, Recorder, Tray, message, open_link, selection_reader};
 pub use store::{Store, set_autostart};
 #[cfg(windows)]

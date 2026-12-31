@@ -29,6 +29,7 @@ impl Page {
 #[derive(Default)]
 pub(super) struct Settings {
     pub page: Page,
+    pub update: super::update::State,
     pub conflicts: [bool; 2],
     recording: Option<(usize, Recorder)>,
 }
@@ -361,7 +362,7 @@ impl Wotool {
         });
     }
 
-    fn about(&self, ui: &mut Ui<'_>, lang: Locale) {
+    fn about(&mut self, ui: &mut Ui<'_>, lang: Locale) {
         ui.card().p(20).gap(16).children(|ui| {
             ui.row().w_fill().gap(12).items_center().children(|ui| {
                 ui.image(&self.icon).size(48, 48);
@@ -370,13 +371,15 @@ impl Wotool {
                     ui.text(env!("CARGO_PKG_VERSION")).muted();
                 });
                 ui.spacer();
-                link(
-                    ui,
-                    lang.s("Releases", "检查更新"),
-                    "https://github.com/NPCDW/wotool/releases",
-                );
+                self.update_controls(ui, lang);
             });
+            self.update_message(ui, lang);
             ui.separator();
+            link(
+                ui,
+                lang.s("Releases", "发布页"),
+                concat!(env!("CARGO_PKG_REPOSITORY"), "/releases"),
+            );
             link(ui, "© NPCDW 2023", "https://github.com/NPCDW");
             link(
                 ui,

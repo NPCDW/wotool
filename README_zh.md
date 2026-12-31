@@ -42,7 +42,9 @@ Wayland 通过桌面门户（xdg-desktop-portal）请求截图和全局快捷键
 - Windows 沿用旧版配置路径，默认位置为 `%LOCALAPPDATA%\NPCDW\wotool\Config\Setting.json`。
 - Linux 默认使用 `~/.config/wotool/Setting.json`。若 `XDG_CONFIG_HOME` 为绝对路径，则使用 `$XDG_CONFIG_HOME/wotool/Setting.json`。
 
-两端均可在「常规」中查看文件位置，或切换到程序目录下的 `Config/Setting.json`。升级前退出旧版，替换可执行文件并保留配置。旧版 `Translate.OpenAi` 单服务商配置会自动迁移至 `Translate.AiProviders`。
+两端均可在「常规」中查看文件位置，或切换到程序目录下的 `Config/Setting.json`。旧版 `Translate.OpenAi` 单服务商配置会自动迁移至 `Translate.AiProviders`。
+
+wotool 只在点击「设置 → 关于 → 检查更新」时查询新版本。Windows 安装版和 Linux AppImage 发现新版本后，点击「下载并安装」即可下载并验证签名。Windows 会启动安装程序，AppImage 会原地替换，退出托盘程序再打开即可使用新版本。Deb 用户和未内置更新公钥的自编译版本可通过「发布页」手动升级。
 
 ## 构建
 
@@ -72,6 +74,15 @@ cargo build --release --locked
 ```
 
 生成的 `target\release\wotool.exe` 内嵌默认配置、图标、光标和应用清单。
+
+### 发布与更新签名
+
+首次发布前安装 `cargo install cargo-packager --version 0.11.8 --locked`，在仓库外运行 `cargo packager signer generate --path wotool.key`。将密钥文件内容填入 GitHub 仓库的 Settings → Secrets and variables → Actions，后续版本沿用同一对密钥。
+
+- 在 Variables 中将 `WOTOOL_UPDATE_PUBKEY` 设为 `wotool.key.pub` 的内容。
+- 在 Secrets 中将 `CARGO_PACKAGER_SIGN_PRIVATE_KEY` 设为 `wotool.key` 的内容。若设置了密码，将其保存为 `CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD`。
+
+递增 `Cargo.toml` 中的版本并同步提交 `Cargo.lock`，再推送 Git 标签。Build 工作流会构建并签名 Windows x64 的 NSIS 安装包、Linux x64 和 ARM64 的 Deb 和 AppImage，并将安装包、签名和 `updater.json` 上传到 GitHub Release。应用按清单中的 Cargo 版本号判断是否需要更新。
 
 ## 源码
 

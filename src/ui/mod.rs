@@ -1,6 +1,7 @@
 mod controls;
 mod result;
 mod settings;
+mod update;
 
 use std::{
     sync::mpsc::{self, Receiver, Sender},
@@ -72,6 +73,8 @@ fn result_window() -> Window {
 
 enum Event {
     Native(Action),
+    Update(update::State),
+    Install(Box<cargo_packager_updater::Update>, Vec<u8>),
     Selection(u64, String),
     Recognized(u64, Result<String>),
     Progress(u64, Progress),
@@ -299,6 +302,8 @@ impl App for Wotool {
         }
         while let Ok(event) = self.receiver.try_recv() {
             match event {
+                Event::Update(state) => self.settings.update = state,
+                Event::Install(update, bytes) => self.install_update(update, bytes),
                 Event::Native(action) => {
                     if let Err(e) = self.action(action, app) {
                         desktop::message(&format!("{e:#}"));

@@ -1,12 +1,16 @@
 use anyhow::{Context, Result};
-use std::{env, path::PathBuf};
+use std::path::PathBuf;
 use wotool::config::{Config, TEMPLATE};
 
 #[cfg(target_os = "linux")]
 use super::linux::storage as platform;
 #[cfg(windows)]
 use super::windows as platform;
+#[cfg(target_os = "linux")]
+use platform::executable_path;
 pub use platform::set_autostart;
+#[cfg(windows)]
+use std::env::current_exe as executable_path;
 
 pub struct Store {
     user: PathBuf,
@@ -18,7 +22,7 @@ pub struct Store {
 impl Store {
     pub fn load() -> Result<(Self, Config)> {
         let user = platform::user_path()?;
-        let local = env::current_exe()?
+        let local = executable_path()?
             .with_file_name("Config")
             .join("Setting.json");
         let path = platform::saved_path()?.unwrap_or_else(|| user.clone());
