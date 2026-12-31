@@ -25,8 +25,24 @@ struct Overlay {
     info: BITMAPINFO,
     pixels: Vec<u8>,
     dimmed: Vec<u8>,
+    buffer: BackBuffer,
     origin: Option<POINT>,
     selection: RECT,
+}
+
+struct BackBuffer {
+    dc: HDC,
+    bitmap: HBITMAP,
+}
+
+impl Drop for BackBuffer {
+    fn drop(&mut self) {
+        // SAFETY: destroying the private DC deselects its bitmap before we delete it.
+        unsafe {
+            DeleteDC(self.dc);
+            DeleteObject(self.bitmap);
+        }
+    }
 }
 
 thread_local! { static OVERLAY: RefCell<Option<Overlay>> = const { RefCell::new(None) }; }
@@ -52,23 +68,25 @@ fn monitor() -> io::Result<RECT> {
     }
 }
 
-fn snapshot(bounds: RECT, info: &BITMAPINFO) -> io::Result<Vec<u8>> {
+fn snapshot(bounds: RECT, info: &BITMAPINFO) -> io::Result<(Vec<u8>, BackBuffer)> {
     let width = bounds.right - bounds.left;
     let height = bounds.bottom - bounds.top;
     let mut pixels = vec![0; width as usize * height as usize * 4];
-    // SAFETY: the top-down 32-bit DIB has no row padding. Restore the original bitmap before
-    // reading or deleting the captured one, then release both DCs on all paths.
+    // SAFETY: the top-down 32-bit DIB has no row padding. Deselect the bitmap for GetDIBits,
+    // then reuse it for painting once the frozen pixels have been copied out.
     unsafe {
         let screen = GetDC(null_mut());
         if screen.is_null() {
             return Err(io::Error::last_os_error());
         }
-        let memory = CreateCompatibleDC(screen);
-        let bitmap = CreateCompatibleBitmap(screen, width, height);
-        let copied = if !memory.is_null() && !bitmap.is_null() {
-            let previous = SelectObject(memory, bitmap);
+        let buffer = BackBuffer {
+            dc: CreateCompatibleDC(screen),
+            bitmap: CreateCompatibleBitmap(screen, width, height),
+        };
+        let copied = if !buffer.dc.is_null() && !buffer.bitmap.is_null() {
+            let previous = SelectObject(buffer.dc, buffer.bitmap);
             let ok = BitBlt(
-                memory,
+                buffer.dc,
                 0,
                 0,
                 width,
@@ -78,30 +96,29 @@ fn snapshot(bounds: RECT, info: &BITMAPINFO) -> io::Result<Vec<u8>> {
                 bounds.top,
                 SRCCOPY | CAPTUREBLT,
             );
-            SelectObject(memory, previous);
+            SelectObject(buffer.dc, previous);
             let mut header = *info;
             ok != 0
                 && GetDIBits(
                     screen,
-                    bitmap,
+                    buffer.bitmap,
                     0,
                     height as u32,
                     pixels.as_mut_ptr().cast(),
                     &mut header,
                     DIB_RGB_COLORS,
                 ) == height
+                && !SelectObject(buffer.dc, buffer.bitmap).is_null()
         } else {
             false
         };
         let error = io::Error::last_os_error();
-        DeleteObject(bitmap);
-        DeleteDC(memory);
         ReleaseDC(null_mut(), screen);
         if !copied {
             return Err(error);
         }
+        Ok((pixels, buffer))
     }
-    Ok(pixels)
 }
 
 pub fn start(hwnd: HWND) -> io::Result<()> {
@@ -117,12 +134,13 @@ pub fn start(hwnd: HWND) -> io::Result<()> {
     info.bmiHeader.biHeight = -height;
     info.bmiHeader.biPlanes = 1;
     info.bmiHeader.biBitCount = 32;
-    let pixels = snapshot(bounds, &info)?;
+    let (pixels, buffer) = snapshot(bounds, &info)?;
     let dimmed = pixels.iter().map(|&v| (v as u16 * 2 / 5) as u8).collect();
     OVERLAY.replace(Some(Overlay {
         info,
         pixels,
         dimmed,
+        buffer,
         origin: None,
         selection: RECT {
             left: 0,
@@ -162,8 +180,9 @@ impl Overlay {
         }
     }
 
-    fn select(&mut self, end: POINT) {
-        let Some(start) = self.origin else { return };
+    fn select(&mut self, end: POINT) -> Option<(RECT, RECT)> {
+        let start = self.origin?;
+        let previous = self.selection;
         let POINT { x, y } = self.clamp(end);
         self.selection = RECT {
             left: x.min(start.x),
@@ -171,6 +190,7 @@ impl Overlay {
             right: x.max(start.x),
             bottom: y.max(start.y),
         };
+        Some((previous, self.selection))
     }
 
     fn crop(&self) -> Option<Image> {
@@ -195,12 +215,15 @@ impl Overlay {
         })
     }
 
-    fn paint(&self, dc: HDC) {
+    fn paint(&self, target: HDC, dirty: RECT) {
+        let dc = self.buffer.dc;
         let w = self.info.bmiHeader.biWidth;
         let h = -self.info.bmiHeader.biHeight;
         let r = self.selection;
-        // SAFETY: DC is valid between BeginPaint/EndPaint and each slice holds a whole DIB.
+        // SAFETY: both DCs cover the same monitor and each slice holds a whole DIB.
+        // Only the completed frame should reach the window, including when dragging backwards.
         unsafe {
+            IntersectClipRect(dc, dirty.left, dirty.top, dirty.right, dirty.bottom);
             let draw = |bytes: &[u8]| {
                 StretchDIBits(
                     dc,
@@ -226,6 +249,18 @@ impl Overlay {
                 FrameRect(dc, &r, brush);
                 DeleteObject(brush);
             }
+            SelectClipRgn(dc, null_mut());
+            BitBlt(
+                target,
+                dirty.left,
+                dirty.top,
+                dirty.right - dirty.left,
+                dirty.bottom - dirty.top,
+                dc,
+                dirty.left,
+                dirty.top,
+                SRCCOPY,
+            );
         }
     }
 }
@@ -268,7 +303,7 @@ pub fn handle(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> bool {
             let dc = BeginPaint(hwnd, &mut paint);
             OVERLAY.with_borrow(|s| {
                 if let Some(s) = s {
-                    s.paint(dc);
+                    s.paint(dc, paint.rcPaint);
                 }
             });
             EndPaint(hwnd, &paint);
@@ -284,16 +319,19 @@ pub fn handle(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> bool {
             }
         }
         WM_MOUSEMOVE | WM_LBUTTONUP => {
-            let dragging = OVERLAY.with_borrow_mut(|s| {
-                let Some(s) = s else { return false };
-                s.select(point);
-                s.origin.is_some()
-            });
-            if dragging && msg == WM_LBUTTONUP {
+            let Some((previous, current)) = OVERLAY.with_borrow_mut(|s| s.as_mut()?.select(point))
+            else {
+                return true;
+            };
+            if msg == WM_LBUTTONUP {
                 finish(hwnd, true);
-            } else if dragging {
+            } else {
+                // SAFETY: both rectangles are in client coordinates, with the border inside.
                 unsafe {
-                    InvalidateRect(hwnd, std::ptr::null(), 0);
+                    let mut dirty = RECT::default();
+                    if UnionRect(&mut dirty, &previous, &current) != 0 {
+                        InvalidateRect(hwnd, &dirty, 0);
+                    }
                 }
             }
         }

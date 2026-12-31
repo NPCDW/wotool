@@ -112,15 +112,18 @@ fn x11() -> Result<Option<Image>> {
         .context("Missing screen visual")?;
     let layout = PixelLayout::from_visual_type(*visual)?;
     let frozen = conn.generate_id()?;
+    let frame = conn.generate_id()?;
     let gc = conn.generate_id()?;
-    conn.create_pixmap(
-        screen.root_depth,
-        frozen,
-        screen.root,
-        area.width,
-        area.height,
-    )?
-    .check()?;
+    for pixmap in [frozen, frame] {
+        conn.create_pixmap(
+            screen.root_depth,
+            pixmap,
+            screen.root,
+            area.width,
+            area.height,
+        )?
+        .check()?;
+    }
     conn.create_gc(
         gc,
         frozen,
@@ -198,7 +201,7 @@ fn x11() -> Result<Option<Image>> {
         ensure!(attempt < 50, "Keyboard is busy");
         thread::sleep(Duration::from_millis(20));
     }
-    let Some(rect) = select(&conn, window, gc)? else {
+    let Some(rect) = select(&conn, window, gc, frozen, frame)? else {
         return Ok(None);
     };
     let (pixels, _) = XImage::get(&conn, frozen, rect.x, rect.y, rect.width, rect.height)?;
@@ -226,8 +229,14 @@ fn selection((x, y): (i16, i16), end_x: i16, end_y: i16) -> Rectangle {
     }
 }
 
-fn select(conn: &RustConnection, window: Window, gc: Gcontext) -> Result<Option<Rectangle>> {
-    let mut anchor = None;
+fn select(
+    conn: &RustConnection,
+    window: Window,
+    gc: Gcontext,
+    frozen: Pixmap,
+    frame: Pixmap,
+) -> Result<Option<Rectangle>> {
+    let mut drag = None;
     loop {
         match conn.wait_for_event()? {
             Event::KeyPress(e) => {
@@ -237,17 +246,27 @@ fn select(conn: &RustConnection, window: Window, gc: Gcontext) -> Result<Option<
                 }
             }
             Event::ButtonPress(e) if e.detail == 3 => return Ok(None),
-            Event::ButtonPress(e) if e.detail == 1 => anchor = Some((e.event_x, e.event_y)),
+            Event::ButtonPress(e) if e.detail == 1 => {
+                let start = (e.event_x, e.event_y);
+                drag = Some((start, start));
+            }
             Event::MotionNotify(e) => {
-                if let Some(start) = anchor {
+                if let Some((start, (last_x, last_y))) = drag {
                     let rect = selection(start, e.event_x, e.event_y);
-                    conn.clear_area(false, window, 0, 0, 0, 0)?;
-                    conn.poly_rectangle(window, gc, &[rect])?;
+                    // Include both outlines and the one-pixel overhang of the two-pixel stroke.
+                    let x = rect.x.min(last_x).saturating_sub(1);
+                    let y = rect.y.min(last_y).saturating_sub(1);
+                    let width = x.abs_diff(start.0.max(last_x).max(e.event_x)) + 1;
+                    let height = y.abs_diff(start.1.max(last_y).max(e.event_y)) + 1;
+                    conn.copy_area(frozen, frame, gc, x, y, x, y, width, height)?;
+                    conn.poly_rectangle(frame, gc, &[rect])?;
+                    conn.copy_area(frame, window, gc, x, y, x, y, width, height)?;
                     conn.flush()?;
+                    drag = Some((start, (e.event_x, e.event_y)));
                 }
             }
             Event::ButtonRelease(e) if e.detail == 1 => {
-                if let Some(start) = anchor {
+                if let Some((start, _)) = drag {
                     let rect = selection(start, e.event_x, e.event_y);
                     return Ok((rect.width > 0 && rect.height > 0).then_some(rect));
                 }

@@ -13,9 +13,13 @@ pub use ocr::recognize;
 pub use translation::translate;
 
 pub fn client() -> Result<Client> {
+    client_with_timeout(Duration::from_secs(5))
+}
+
+fn client_with_timeout(timeout: Duration) -> Result<Client> {
     Ok(Client::builder()
         .user_agent(concat!("wotool/", env!("CARGO_PKG_VERSION")))
-        .timeout(Duration::from_secs(5))
+        .timeout(timeout)
         .build()?)
 }
 

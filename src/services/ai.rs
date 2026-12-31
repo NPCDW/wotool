@@ -4,15 +4,26 @@ use std::{
 };
 
 use anyhow::{Context, Result, bail};
-use reqwest::blocking::Client;
+use reqwest::blocking::{Client, RequestBuilder};
 use serde_json::{Value, json};
 
-use super::{checked, send};
+use super::{checked, client_with_timeout, send};
 use crate::config::{Translate, TranslationOptions};
+
+const AI_TIMEOUT: Duration = Duration::from_secs(60);
 
 pub enum Progress {
     Thinking,
     Delta(String),
+}
+
+fn post(client: &Client, url: &str, streaming: bool) -> Result<RequestBuilder> {
+    if streaming {
+        // The blocking client times out each read. A request timeout also caps the entire stream.
+        Ok(client_with_timeout(AI_TIMEOUT)?.post(url))
+    } else {
+        Ok(client.post(url).timeout(AI_TIMEOUT))
+    }
 }
 
 pub(super) fn translate(
@@ -50,9 +61,7 @@ pub(super) fn translate(
     });
     let request = |body: &Value| {
         send(
-            client
-                .post(&provider.url)
-                .timeout(Duration::from_secs(60))
+            post(client, &provider.url, body.get("stream").is_some())?
                 .bearer_auth(&provider.api_key)
                 .json(body),
         )
@@ -139,6 +148,17 @@ fn stream(mut reader: impl BufRead, mut on_progress: impl FnMut(Progress)) -> Re
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_non_streaming_requests_have_a_total_deadline() -> Result<()> {
+        let client = crate::services::client()?;
+        let url = "https://example.com/chat/completions";
+        let streaming = post(&client, url, true)?.build()?;
+        let ordinary = post(&client, url, false)?.build()?;
+        assert_eq!(streaming.timeout(), None);
+        assert_eq!(ordinary.timeout(), Some(&AI_TIMEOUT));
+        Ok(())
+    }
 
     #[test]
     fn only_translation_deltas_reach_the_output() {
